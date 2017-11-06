@@ -1,6 +1,6 @@
 https://github.com/aragozin/jvm-tools
 
-`java  -jar  sjk-plus-0.8.jar   ttop -s 127.0.0.1:7199  -o CPU   -n 30     
+java  -jar  sjk-plus-0.8.jar   ttop -s 127.0.0.1:7199  -o CPU   -n 30     
 Monitoring threads ...
 
 2017-11-06T15:51:20.923+0800 Process summary 
@@ -38,6 +38,7 @@ Monitoring threads ...
 [000177] user= 0.00% sys= 0.00% alloc=     0b/s - epollEventLoopGroup-2-2
 [000013] user= 0.00% sys= 0.00% alloc=     6b/s - qtp519569038-13
 [000009] user= 0.00% sys= 0.00% alloc=     6b/s - qtp519569038-9
-[000002] user= 0.00% sys= 0.00% alloc=     0b/s - Reference Handler`
+[000002] user= 0.00% sys= 0.00% alloc=     0b/s - Reference Handler
 
 
+The real killer feature is the heap allocation rates, which are directly correlatable to GC work. Try setting -o ALLOC instead of CPU to see which threads are putting pressure on GC.
